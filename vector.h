@@ -42,4 +42,14 @@ size_t vector_length(const Vector *vector);
 // @note make sure neither pointer is NULL
 int vector_push(Vector *vector, const void *val);
 
+// Sets a index to a value.
+//
+// @param vector Vector to set value to
+// @param i Index to write to
+// @param val Pointer to the val you want to write to i
+//
+// @note Make sure both pointers are not null
+// @note Make sure i < vector_length()
+void vector_set(Vector *vector, size_t i, const void *val);
+
 #endif

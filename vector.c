@@ -77,9 +77,16 @@ int vector_push(Vector *vector, const void *val) {
   return 0;
 }
 
-// void vector_pop() {}
-// void vector_get() {}
-// void vector_set() {}
+void vector_set(Vector *vector, size_t i, const void *val) {
+  assert(vector != NULL);
+  assert(val != NULL);
+  assert(i < vector->length);
 
+  memcpy((char *)vector->data + (i * vector->data_size), val,
+         vector->data_size);
+}
+
+// void vector_get() {}
+// void vector_pop() {}
 // void vector_insert() {}
 // void vector_remove() {}
