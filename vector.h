@@ -32,4 +32,14 @@ void vector_debug(const Vector *vector, void print_data(void *));
 // @note do not pass in null for the vector.
 size_t vector_length(const Vector *vector);
 
+// Pushes an element onto the vector.
+//
+// @param vector Vector we want to push onto
+// @param val Val that we want to copy into array
+//
+// @return 0 if OK | -1 if failed to realloc
+//
+// @note make sure neither pointer is NULL
+int vector_push(Vector *vector, const void *val);
+
 #endif

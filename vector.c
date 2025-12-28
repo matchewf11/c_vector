@@ -1,6 +1,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "vector.h"
 
@@ -43,7 +44,7 @@ void vector_debug(const Vector *vector, void print_data(void *)) {
   printf("len: %zu\n", vector->length);
   printf("cap: %zu\n", vector->capacity);
   printf("data_size: %zu\n", vector->data_size);
-  for (int i = 0; i < vector->length; i++) {
+  for (size_t i = 0; i < vector->length; i++) {
     print_data((char *)vector->data + (vector->data_size * i));
   }
   printf("\n");
@@ -54,10 +55,31 @@ size_t vector_length(const Vector *vector) {
   return vector->length;
 }
 
-// void vector_push() {}
+int vector_push(Vector *vector, const void *val) {
+  assert(vector != NULL);
+  assert(val != NULL);
+
+  const size_t data_size = vector->data_size;
+
+  if (vector->capacity <= vector->length) {
+    size_t new_cap = vector->capacity == 0 ? 1 : vector->capacity * 2;
+    void *new_data = realloc(vector->data, data_size * new_cap);
+    if (new_data == NULL) {
+      return -1;
+    }
+
+    vector->capacity = new_cap;
+    vector->data = new_data;
+  }
+
+  memcpy((char *)vector->data + (data_size * vector->length), val, data_size);
+  vector->length++;
+  return 0;
+}
+
 // void vector_pop() {}
-// void vector_insert() {}
-// void vector_remove() {}
 // void vector_get() {}
 // void vector_set() {}
-// make sure to make cap 1 if 0
+
+// void vector_insert() {}
+// void vector_remove() {}
