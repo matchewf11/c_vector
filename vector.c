@@ -77,6 +77,15 @@ int vector_push(Vector *vector, const void *val) {
   return 0;
 }
 
+void vector_pop(Vector *vector, void *out) {
+  assert(vector != NULL);
+  assert(out != NULL);
+  assert(vector->length > 0);
+  vector->length--;
+  memcpy(out, (char *)vector->data + (vector->length * vector->data_size),
+         vector->data_size);
+}
+
 void vector_set(Vector *vector, size_t i, const void *val) {
   assert(vector != NULL);
   assert(val != NULL);
@@ -86,7 +95,11 @@ void vector_set(Vector *vector, size_t i, const void *val) {
          vector->data_size);
 }
 
-// void vector_get() {}
-// void vector_pop() {}
-// void vector_insert() {}
-// void vector_remove() {}
+void vector_get(const Vector *vector, size_t i, void *out) {
+  assert(vector != NULL);
+  assert(out != NULL);
+  assert(i < vector->length);
+
+  memcpy(out, (char *)vector->data + (vector->data_size * i),
+         vector->data_size);
+}

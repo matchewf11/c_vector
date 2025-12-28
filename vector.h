@@ -42,6 +42,15 @@ size_t vector_length(const Vector *vector);
 // @note make sure neither pointer is NULL
 int vector_push(Vector *vector, const void *val);
 
+// Pop an element off the vector.
+//
+// @param vector Vector that we will pop off of
+// @param out Out parameter that we write to
+//
+// @note neither can be null
+// @note vector_length must be > 0
+void vector_pop(Vector *vector, void *out);
+
 // Sets a index to a value.
 //
 // @param vector Vector to set value to
@@ -51,5 +60,15 @@ int vector_push(Vector *vector, const void *val);
 // @note Make sure both pointers are not null
 // @note Make sure i < vector_length()
 void vector_set(Vector *vector, size_t i, const void *val);
+
+// Write over a vector value.
+//
+// @param vector Vector that we will get from
+// @param i Index we will get from
+// @param out Out param that we will write to
+//
+// @note vector or out can not be null.
+// @note i must be less than the length of the vector.
+void vector_get(const Vector *vector, size_t i, void *out);
 
 #endif
